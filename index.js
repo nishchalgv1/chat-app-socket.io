@@ -25,18 +25,27 @@ io.on("connection", (socket) => {
     });
 
     // handling private-message event
-    socket.on("private-message", (data) => {
-        // find the receiver's socket id
-        users[data.to] = socket.id;
+       socket.on("private-message", (data) => {
+
         const receiverSocketId = users[data.to];
-        console.log("recieverSocketId", receiverSocketId);
-        if(receiverSocketId){
-            io.to(receiverSocketId).emit(data.text);
-        }else{
-            io.emit(data.text);
+
+        if (receiverSocketId) {
+
+            io.to(receiverSocketId).emit("message", {
+                from: data.from,
+                to: data.to,
+                text: data.text
+            });
+
+        } else {
+
+            socket.emit("message", {
+                from: "Server",
+                to: data.from,
+                text: `${data.to} is not online`
+            });
         }
-        console.log("data:", data);
-    })
+    });
 
     socket.on("disconnect", () => {
         for(const username in users){

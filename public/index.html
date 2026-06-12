@@ -51,13 +51,20 @@
             })
         })
         console.log(receiverName, message);
-        socket.on("private-message", (data) => {
-            // create the p tag
-            const p = document.createElement('p');
-            p.textContent = `${data.from} --> ${data.to} --> ${data.text}`;
-            console.log(data.to, data.text);
+        socket.on("message", (data) => {
+            const p = document.createElement("p");
+            p.textContent = `${data.from} ➜ ${data.to}: ${data.text}`;
             messages.appendChild(p);
-        })
+        });
+
+
+        // socket.on("private-message", (data) => {
+        //     // create the p tag
+        //     const p = document.createElement('p');
+        //     p.textContent = `${data.from} --> ${data.to} --> ${data.text}`;
+        //     console.log(data.to, data.text);
+        //     messages.appendChild(p);
+        // })
 
     </script>
 </body>
